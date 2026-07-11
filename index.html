@@ -5,21 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXUS-7 | The Next Evolution of Human</title>
   <meta name="description" content="NEXUS-7 — Pioneer the next stage of human evolution with cutting-edge cybernetic augmentations. Neural implants, bionic limbs, and enhanced perception systems." />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three":            "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/":   "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ═══════════════════ CUSTOM CURSOR ═══════════════════ -->
+  <!-- ═══ CUSTOM CURSOR ═══ -->
   <div id="cursor-outer" class="cursor"></div>
   <div id="cursor-inner" class="cursor-dot"></div>
 
-  <!-- ═══════════════════ SCAN LINE OVERLAY ═══════════════════ -->
+  <!-- ═══ SCANLINE OVERLAY ═══ -->
   <div class="scan-overlay" aria-hidden="true"></div>
 
-  <!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+  <!-- ═══ NAVIGATION ═══ -->
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
       <a href="#hero" class="nav-logo" id="nav-logo-link">
@@ -27,45 +40,38 @@
         <span class="logo-text">NEXUS<span class="logo-accent">-7</span></span>
         <span class="logo-bracket">]</span>
       </a>
-
       <ul class="nav-links" role="list">
-        <li><a href="#augments" class="nav-link" id="nav-augments">AUGMENTS</a></li>
-        <li><a href="#technology" class="nav-link" id="nav-technology">TECHNOLOGY</a></li>
-        <li><a href="#specs" class="nav-link" id="nav-specs">SPECS</a></li>
+        <li><a href="#augments"     class="nav-link" id="nav-augments">AUGMENTS</a></li>
+        <li><a href="#technology"   class="nav-link" id="nav-technology">TECHNOLOGY</a></li>
+        <li><a href="#specs"        class="nav-link" id="nav-specs">SPECS</a></li>
         <li><a href="#testimonials" class="nav-link" id="nav-testimonials">SUBJECTS</a></li>
-        <li><a href="#contact" class="nav-link" id="nav-contact">CONTACT</a></li>
+        <li><a href="#contact"      class="nav-link" id="nav-contact">CONTACT</a></li>
       </ul>
-
       <a href="#contact" class="btn-nav-cta" id="nav-cta-btn">
         <span class="btn-inner">INITIALIZE</span>
       </a>
-
       <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
-
-    <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
       <ul role="list">
-        <li><a href="#augments" class="mobile-link" id="mob-augments">AUGMENTS</a></li>
-        <li><a href="#technology" class="mobile-link" id="mob-technology">TECHNOLOGY</a></li>
-        <li><a href="#specs" class="mobile-link" id="mob-specs">SPECS</a></li>
+        <li><a href="#augments"     class="mobile-link" id="mob-augments">AUGMENTS</a></li>
+        <li><a href="#technology"   class="mobile-link" id="mob-technology">TECHNOLOGY</a></li>
+        <li><a href="#specs"        class="mobile-link" id="mob-specs">SPECS</a></li>
         <li><a href="#testimonials" class="mobile-link" id="mob-testimonials">SUBJECTS</a></li>
-        <li><a href="#contact" class="mobile-link" id="mob-contact">CONTACT</a></li>
+        <li><a href="#contact"      class="mobile-link" id="mob-contact">CONTACT</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- ═══════════════════ HERO SECTION ═══════════════════ -->
+  <!-- ═══ HERO ═══ -->
   <section id="hero" class="hero" aria-label="Hero section">
 
-    <!-- Particle canvas -->
-    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <!-- THREE.JS 3D CANVAS — fills entire hero -->
+    <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
 
-    <!-- Circuit background -->
-    <div class="circuit-bg" aria-hidden="true"></div>
-
+    <!-- Hero content (text overlay) -->
     <div class="hero-content">
       <div class="hero-badge" id="hero-badge">
         <span class="badge-dot"></span>
@@ -78,7 +84,7 @@
       </h1>
 
       <p class="hero-subtitle" id="hero-subtitle">
-        The world's most advanced cybernetic augmentation system. 
+        The world's most advanced cybernetic augmentation system.
         Merge silicon with synapse. Become the next evolution.
       </p>
 
@@ -107,16 +113,16 @@
         </a>
         <a href="#technology" class="btn-secondary" id="hero-cta-secondary">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          VIEW TECH DEMO
+          VIEW 3D DEMO
         </a>
       </div>
     </div>
 
+    <!-- Right: real cyborg photo still overlaid (3D is the BG) -->
     <div class="hero-image-wrapper" id="hero-image-wrapper">
       <div class="hero-image-frame">
         <img src="cyborg_hero.jpg" alt="NEXUS-7 Cybernetic Augmentation Subject" class="hero-img" id="hero-main-img" loading="eager" />
         <div class="hero-image-overlay" aria-hidden="true"></div>
-        <!-- HUD overlays -->
         <div class="hud hud-tl" aria-hidden="true">
           <span class="hud-label">SYS.STATUS</span>
           <span class="hud-value">ONLINE</span>
@@ -144,7 +150,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════════ AUGMENTS SECTION ═══════════════════ -->
+  <!-- ═══ AUGMENTS ═══ -->
   <section id="augments" class="augments-section" aria-labelledby="augments-heading">
     <div class="section-container">
       <div class="section-header">
@@ -155,7 +161,8 @@
 
       <div class="augments-grid" id="augments-grid">
 
-        <article class="aug-card" id="aug-card-arm" aria-label="Titanium Bionics augmentation">
+        <!-- Card 1: Bionic Arm -->
+        <article class="aug-card tilt-card" id="aug-card-arm" aria-label="Titanium Bionics augmentation">
           <div class="aug-card-glow"></div>
           <div class="aug-img-wrap">
             <img src="cyborg_arm.jpg" alt="NEXUS-7 Bionic Arm – Titanium Series" loading="lazy" />
@@ -167,7 +174,7 @@
             <p class="aug-desc">Hydraulic-actuated exo-limbs with 4,200 PSI grip strength. Full haptic feedback. Zero-latency neural handshake.</p>
             <div class="aug-specs">
               <div class="aug-spec"><span>STRENGTH</span><div class="spec-bar"><div class="spec-fill" style="--w:95%"></div></div></div>
-              <div class="aug-spec"><span>LATENCY</span><div class="spec-bar"><div class="spec-fill" style="--w:99%"></div></div></div>
+              <div class="aug-spec"><span>LATENCY</span> <div class="spec-bar"><div class="spec-fill" style="--w:99%"></div></div></div>
               <div class="aug-spec"><span>PRECISION</span><div class="spec-bar"><div class="spec-fill" style="--w:88%"></div></div></div>
             </div>
             <div class="aug-footer">
@@ -177,7 +184,8 @@
           </div>
         </article>
 
-        <article class="aug-card aug-card--featured" id="aug-card-neural" aria-label="Neural Cortex augmentation">
+        <!-- Card 2: Neural (featured) -->
+        <article class="aug-card aug-card--featured tilt-card" id="aug-card-neural" aria-label="Neural Cortex augmentation">
           <div class="aug-card-glow aug-card-glow--featured"></div>
           <div class="featured-ribbon">BESTSELLER</div>
           <div class="aug-img-wrap">
@@ -190,8 +198,8 @@
             <p class="aug-desc">Direct brain-to-machine interface. Thought-speed execution of digital commands. 128TB onboard memory expansion module.</p>
             <div class="aug-specs">
               <div class="aug-spec"><span>BANDWIDTH</span><div class="spec-bar"><div class="spec-fill spec-fill--cyan" style="--w:100%"></div></div></div>
-              <div class="aug-spec"><span>CAPACITY</span><div class="spec-bar"><div class="spec-fill spec-fill--cyan" style="--w:92%"></div></div></div>
-              <div class="aug-spec"><span>SECURITY</span><div class="spec-bar"><div class="spec-fill spec-fill--cyan" style="--w:97%"></div></div></div>
+              <div class="aug-spec"><span>CAPACITY</span> <div class="spec-bar"><div class="spec-fill spec-fill--cyan" style="--w:92%"></div></div></div>
+              <div class="aug-spec"><span>SECURITY</span> <div class="spec-bar"><div class="spec-fill spec-fill--cyan" style="--w:97%"></div></div></div>
             </div>
             <div class="aug-footer">
               <span class="aug-price">From <strong>$220,000</strong></span>
@@ -200,7 +208,8 @@
           </div>
         </article>
 
-        <article class="aug-card" id="aug-card-eye" aria-label="Optic Enhancement augmentation">
+        <!-- Card 3: Cyber Eye -->
+        <article class="aug-card tilt-card" id="aug-card-eye" aria-label="Optic Enhancement augmentation">
           <div class="aug-card-glow aug-card-glow--red"></div>
           <div class="aug-img-wrap">
             <img src="cyber_eye.jpg" alt="NEXUS-7 Optic Enhancement System" loading="lazy" />
@@ -211,9 +220,9 @@
             <h3 class="aug-title">OPTIC ENHANCE</h3>
             <p class="aug-desc">Telescopic vision up to 3km. Infrared, UV, and electromagnetic spectrum overlays. Threat-detection AI integrated.</p>
             <div class="aug-specs">
-              <div class="aug-spec"><span>RANGE</span><div class="spec-bar"><div class="spec-fill spec-fill--red" style="--w:90%"></div></div></div>
+              <div class="aug-spec"><span>RANGE</span>   <div class="spec-bar"><div class="spec-fill spec-fill--red" style="--w:90%"></div></div></div>
               <div class="aug-spec"><span>ACCURACY</span><div class="spec-bar"><div class="spec-fill spec-fill--red" style="--w:96%"></div></div></div>
-              <div class="aug-spec"><span>MODES</span><div class="spec-bar"><div class="spec-fill spec-fill--red" style="--w:78%"></div></div></div>
+              <div class="aug-spec"><span>MODES</span>   <div class="spec-bar"><div class="spec-fill spec-fill--red" style="--w:78%"></div></div></div>
             </div>
             <div class="aug-footer">
               <span class="aug-price">From <strong>$67,000</strong></span>
@@ -226,7 +235,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════════ TECHNOLOGY SECTION ═══════════════════ -->
+  <!-- ═══ TECHNOLOGY ═══ -->
   <section id="technology" class="technology-section" aria-labelledby="tech-heading">
     <div class="tech-bg-grid" aria-hidden="true"></div>
     <div class="section-container">
@@ -236,8 +245,7 @@
       </div>
 
       <div class="tech-steps" id="tech-steps">
-
-        <div class="tech-step" id="tech-step-1">
+        <div class="tech-step tilt-card" id="tech-step-1">
           <div class="step-number" aria-hidden="true">01</div>
           <div class="step-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -254,7 +262,7 @@
           <div class="step-connector" aria-hidden="true"></div>
         </div>
 
-        <div class="tech-step" id="tech-step-2">
+        <div class="tech-step tilt-card" id="tech-step-2">
           <div class="step-number" aria-hidden="true">02</div>
           <div class="step-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -271,13 +279,12 @@
           <div class="step-connector" aria-hidden="true"></div>
         </div>
 
-        <div class="tech-step" id="tech-step-3">
+        <div class="tech-step tilt-card" id="tech-step-3">
           <div class="step-number" aria-hidden="true">03</div>
           <div class="step-icon" aria-hidden="true">
             <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M16 32L28 44L48 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2"/>
-              <path d="M32 12C32 12 42 20 42 32C42 44 32 52 32 52" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
             </svg>
           </div>
           <div class="step-content">
@@ -286,10 +293,14 @@
           </div>
           <div class="step-connector step-connector--hidden" aria-hidden="true"></div>
         </div>
-
       </div>
 
-      <!-- Interactive terminal -->
+      <!-- THREE.JS DNA HELIX CANVAS -->
+      <div class="tech-canvas-wrap" id="tech-canvas-wrap">
+        <canvas id="tech-3d-canvas" aria-label="3D DNA neural helix model"></canvas>
+      </div>
+
+      <!-- Terminal -->
       <div class="terminal" id="terminal" role="region" aria-label="System terminal">
         <div class="terminal-header">
           <div class="terminal-dots" aria-hidden="true">
@@ -299,15 +310,13 @@
           </div>
           <span class="terminal-title">NEXUS-7 // SYSTEM TERMINAL v8.1.3</span>
         </div>
-        <div class="terminal-body" id="terminal-body" aria-live="polite">
-          <!-- Lines injected by JS -->
-        </div>
+        <div class="terminal-body" id="terminal-body" aria-live="polite"></div>
       </div>
 
     </div>
   </section>
 
-  <!-- ═══════════════════ SPECS SECTION ═══════════════════ -->
+  <!-- ═══ SPECS ═══ -->
   <section id="specs" class="specs-section" aria-labelledby="specs-heading">
     <div class="section-container">
       <div class="section-header">
@@ -322,63 +331,26 @@
             <div role="columnheader">SPECIFICATION</div>
             <div role="columnheader">STATUS</div>
           </div>
-          <div class="specs-row" role="row" id="spec-row-1">
-            <div role="cell">Neural Bandwidth</div>
-            <div role="cell">10.4 Tb/s</div>
-            <div role="cell"><span class="status-dot status-green"></span>OPTIMAL</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-2">
-            <div role="cell">Reaction Time</div>
-            <div role="cell">0.3ms (400x human avg)</div>
-            <div role="cell"><span class="status-dot status-green"></span>OPTIMAL</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-3">
-            <div role="cell">Memory Expansion</div>
-            <div role="cell">128 TB NVM Storage</div>
-            <div role="cell"><span class="status-dot status-cyan"></span>ACTIVE</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-4">
-            <div role="cell">Power Source</div>
-            <div role="cell">Bio-kinetic + Glucose Cell</div>
-            <div role="cell"><span class="status-dot status-green"></span>OPTIMAL</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-5">
-            <div role="cell">OS Version</div>
-            <div role="cell">NEXUS-OS v8.1.3</div>
-            <div role="cell"><span class="status-dot status-cyan"></span>UPDATED</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-6">
-            <div role="cell">Encryption</div>
-            <div role="cell">AES-2048 Quantum Layer</div>
-            <div role="cell"><span class="status-dot status-green"></span>SECURED</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-7">
-            <div role="cell">Biocompatibility</div>
-            <div role="cell">99.97% rejection-free</div>
-            <div role="cell"><span class="status-dot status-green"></span>NOMINAL</div>
-          </div>
-          <div class="specs-row" role="row" id="spec-row-8">
-            <div role="cell">Wireless Range</div>
-            <div role="cell">12km / Satellite Uplink</div>
-            <div role="cell"><span class="status-dot status-yellow"></span>STANDBY</div>
-          </div>
+          <div class="specs-row" role="row" id="spec-row-1"><div role="cell">Neural Bandwidth</div><div role="cell">10.4 Tb/s</div><div role="cell"><span class="status-dot status-green"></span>OPTIMAL</div></div>
+          <div class="specs-row" role="row" id="spec-row-2"><div role="cell">Reaction Time</div><div role="cell">0.3ms (400x human avg)</div><div role="cell"><span class="status-dot status-green"></span>OPTIMAL</div></div>
+          <div class="specs-row" role="row" id="spec-row-3"><div role="cell">Memory Expansion</div><div role="cell">128 TB NVM Storage</div><div role="cell"><span class="status-dot status-cyan"></span>ACTIVE</div></div>
+          <div class="specs-row" role="row" id="spec-row-4"><div role="cell">Power Source</div><div role="cell">Bio-kinetic + Glucose Cell</div><div role="cell"><span class="status-dot status-green"></span>OPTIMAL</div></div>
+          <div class="specs-row" role="row" id="spec-row-5"><div role="cell">OS Version</div><div role="cell">NEXUS-OS v8.1.3</div><div role="cell"><span class="status-dot status-cyan"></span>UPDATED</div></div>
+          <div class="specs-row" role="row" id="spec-row-6"><div role="cell">Encryption</div><div role="cell">AES-2048 Quantum Layer</div><div role="cell"><span class="status-dot status-green"></span>SECURED</div></div>
+          <div class="specs-row" role="row" id="spec-row-7"><div role="cell">Biocompatibility</div><div role="cell">99.97% rejection-free</div><div role="cell"><span class="status-dot status-green"></span>NOMINAL</div></div>
+          <div class="specs-row" role="row" id="spec-row-8"><div role="cell">Wireless Range</div><div role="cell">12km / Satellite Uplink</div><div role="cell"><span class="status-dot status-yellow"></span>STANDBY</div></div>
         </div>
 
-        <div class="specs-visual" id="specs-visual" aria-hidden="true">
-          <div class="hex-ring">
-            <div class="hex-item" id="hex-1"><span>CPU</span><strong>8.4GHz</strong></div>
-            <div class="hex-item" id="hex-2"><span>RAM</span><strong>512TB</strong></div>
-            <div class="hex-item" id="hex-3"><span>GPU</span><strong>RTX∞</strong></div>
-            <div class="hex-item" id="hex-4"><span>NET</span><strong>6G+</strong></div>
-            <div class="hex-item" id="hex-5"><span>SEC</span><strong>MAX</strong></div>
-            <div class="hex-item hex-center" id="hex-center"><span>NEXUS</span><strong>-7</strong></div>
-          </div>
+        <!-- THREE.JS 3D ORB replaces old hex ring -->
+        <div class="specs-visual" id="specs-visual">
+          <canvas id="specs-3d-canvas" aria-label="3D rotating cyborg core visualization"></canvas>
+          <p class="specs-canvas-label">NEXUS-7 CORE — INTERACTIVE 3D MODEL</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+  <!-- ═══ TESTIMONIALS ═══ -->
   <section id="testimonials" class="testimonials-section" aria-labelledby="test-heading">
     <div class="section-container">
       <div class="section-header">
@@ -387,21 +359,15 @@
       </div>
 
       <div class="testimonials-grid" id="testimonials-grid">
-
-        <blockquote class="test-card" id="test-card-1">
+        <blockquote class="test-card tilt-card" id="test-card-1">
           <div class="test-card-glow"></div>
           <div class="test-header">
-            <div class="test-avatar" aria-hidden="true">
-              <span>J</span>
-              <div class="avatar-ring"></div>
-            </div>
+            <div class="test-avatar" aria-hidden="true"><span>J</span><div class="avatar-ring"></div></div>
             <div class="test-meta">
               <cite class="test-name">JAXON MERCER</cite>
               <span class="test-role">Combat Operator, Unit 9</span>
             </div>
-            <div class="test-rating" aria-label="5 out of 5 stars">
-              <span>★★★★★</span>
-            </div>
+            <div class="test-rating" aria-label="5 out of 5 stars"><span>★★★★★</span></div>
           </div>
           <p class="test-quote">"The reaction time enhancement alone changed everything. I clock 0.3ms response across all limbs. The Titanium Bionics arm is indistinguishable from flesh — only infinitely stronger."</p>
           <div class="test-augment">
@@ -410,20 +376,15 @@
           </div>
         </blockquote>
 
-        <blockquote class="test-card test-card--featured" id="test-card-2">
+        <blockquote class="test-card test-card--featured tilt-card" id="test-card-2">
           <div class="test-card-glow test-card-glow--cyan"></div>
           <div class="test-header">
-            <div class="test-avatar test-avatar--cyan" aria-hidden="true">
-              <span>V</span>
-              <div class="avatar-ring avatar-ring--cyan"></div>
-            </div>
+            <div class="test-avatar test-avatar--cyan" aria-hidden="true"><span>V</span><div class="avatar-ring avatar-ring--cyan"></div></div>
             <div class="test-meta">
               <cite class="test-name">VERA OKAFOR-BELL</cite>
               <span class="test-role">Neuro-Surgeon, CyberMed</span>
             </div>
-            <div class="test-rating" aria-label="5 out of 5 stars">
-              <span>★★★★★</span>
-            </div>
+            <div class="test-rating" aria-label="5 out of 5 stars"><span>★★★★★</span></div>
           </div>
           <p class="test-quote">"As a surgeon, the Optic Enhancement gave me 40x magnification and tremor-elimination. I now perform microsurgeries the size of a bacterium. NEXUS-7 didn't enhance me — it redefined me."</p>
           <div class="test-augment">
@@ -432,20 +393,15 @@
           </div>
         </blockquote>
 
-        <blockquote class="test-card" id="test-card-3">
+        <blockquote class="test-card tilt-card" id="test-card-3">
           <div class="test-card-glow test-card-glow--purple"></div>
           <div class="test-header">
-            <div class="test-avatar test-avatar--purple" aria-hidden="true">
-              <span>R</span>
-              <div class="avatar-ring avatar-ring--purple"></div>
-            </div>
+            <div class="test-avatar test-avatar--purple" aria-hidden="true"><span>R</span><div class="avatar-ring avatar-ring--purple"></div></div>
             <div class="test-meta">
               <cite class="test-name">REX TANAKA</cite>
               <span class="test-role">Deep-Space Pilot, Nova Corp</span>
             </div>
-            <div class="test-rating" aria-label="5 out of 5 stars">
-              <span>★★★★★</span>
-            </div>
+            <div class="test-rating" aria-label="5 out of 5 stars"><span>★★★★★</span></div>
           </div>
           <p class="test-quote">"Flying an interceptor at Mach 9 demands split-second decisions. The Neural Cortex processes trajectory data faster than any computer. I don't fly ships anymore — I become them."</p>
           <div class="test-augment">
@@ -453,12 +409,11 @@
             <span class="aug-pill aug-pill--purple">OPTIC ENHANCE</span>
           </div>
         </blockquote>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════ CTA / CONTACT SECTION ═══════════════════ -->
+  <!-- ═══ CONTACT ═══ -->
   <section id="contact" class="contact-section" aria-labelledby="contact-heading">
     <div class="contact-bg" aria-hidden="true"></div>
     <div class="section-container">
@@ -469,7 +424,7 @@
           <p class="contact-desc">Join over 14,000 enhanced subjects who have already crossed the threshold. Our specialists will guide you through every step of the augmentation journey.</p>
           <ul class="contact-features" role="list">
             <li id="cf-1"><span class="cf-icon" aria-hidden="true">◈</span> Free Neural Compatibility Scan</li>
-            <li id="cf-2"><span class="cf-icon" aria-hidden="true">◈</span> 48-Month Warranty & Support</li>
+            <li id="cf-2"><span class="cf-icon" aria-hidden="true">◈</span> 48-Month Warranty &amp; Support</li>
             <li id="cf-3"><span class="cf-icon" aria-hidden="true">◈</span> Classified Government Clearance Available</li>
             <li id="cf-4"><span class="cf-icon" aria-hidden="true">◈</span> Zero-Rejection Guarantee or Full Refund</li>
           </ul>
@@ -508,7 +463,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <!-- ═══ FOOTER ═══ -->
   <footer class="footer" role="contentinfo">
     <div class="footer-grid-lines" aria-hidden="true"></div>
     <div class="section-container">
@@ -527,12 +482,11 @@
             <a href="#" class="social-link" id="social-discord" aria-label="Discord">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
             </a>
-            <a href="#" class="social-link" id="social-github" aria-label="GitHub">
+            <a href="https://github.com/RajSingh2006-git/Cyborg-Themed-Landing-Page-Development" class="social-link" id="social-github" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             </a>
           </div>
         </div>
-
         <nav class="footer-nav" aria-label="Footer navigation">
           <div class="footer-nav-col">
             <h4 class="footer-nav-title">PRODUCTS</h4>
@@ -540,16 +494,16 @@
               <li><a href="#augments" id="footer-link-bionics">Titanium Bionics</a></li>
               <li><a href="#augments" id="footer-link-neural">Neural Cortex</a></li>
               <li><a href="#augments" id="footer-link-optic">Optic Enhancement</a></li>
-              <li><a href="#contact" id="footer-link-bundle">Full Suite Bundle</a></li>
+              <li><a href="#contact"  id="footer-link-bundle">Full Suite Bundle</a></li>
             </ul>
           </div>
           <div class="footer-nav-col">
             <h4 class="footer-nav-title">COMPANY</h4>
             <ul role="list">
-              <li><a href="#technology" id="footer-link-tech">Technology</a></li>
-              <li><a href="#specs" id="footer-link-specs">Specifications</a></li>
+              <li><a href="#technology"   id="footer-link-tech">Technology</a></li>
+              <li><a href="#specs"        id="footer-link-specs">Specifications</a></li>
               <li><a href="#testimonials" id="footer-link-subjects">Subject Reports</a></li>
-              <li><a href="#contact" id="footer-link-careers">Careers</a></li>
+              <li><a href="#contact"      id="footer-link-careers">Careers</a></li>
             </ul>
           </div>
           <div class="footer-nav-col">
@@ -563,7 +517,6 @@
           </div>
         </nav>
       </div>
-
       <div class="footer-bottom">
         <p>© 2096 NEXUS-7 CORP. ALL RIGHTS RESERVED. PATENT PENDING.</p>
         <p class="footer-system">SYS_VER: 8.1.3 | <span id="footer-timestamp" aria-live="polite"></span></p>
@@ -571,12 +524,16 @@
     </div>
   </footer>
 
-  <!-- Success toast -->
+  <!-- Toast notification -->
   <div class="toast" id="form-toast" role="alert" aria-live="assertive" aria-atomic="true">
     <span class="toast-icon" aria-hidden="true">◈</span>
     <span class="toast-msg">Request transmitted. Specialist will contact you within 24hrs.</span>
   </div>
 
+  <!-- UI interactions (non-module) -->
   <script src="script.js"></script>
+
+  <!-- Three.js 3D scenes (ES module) -->
+  <script type="module" src="three-scene.js"></script>
 </body>
 </html>

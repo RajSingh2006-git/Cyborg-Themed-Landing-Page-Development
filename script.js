@@ -1,32 +1,27 @@
-/* ══════════════════════════════════════════════
-   NEXUS-7 LANDING PAGE — JavaScript
-   ══════════════════════════════════════════════ */
-
 'use strict';
+/* ══════════════════════════════════════════════════════════
+   NEXUS-7 3D EDITION — UI Script (cursor, tilt, counters…)
+   ══════════════════════════════════════════════════════════ */
 
-// ── 1. CUSTOM CURSOR ──────────────────────────────────
+// ── 1. CUSTOM CURSOR ──────────────────────────────────────
 const cursorOuter = document.getElementById('cursor-outer');
 const cursorInner = document.getElementById('cursor-inner');
-let mouseX = 0, mouseY = 0;
-let outerX = 0, outerY = 0;
+let mouseX = 0, mouseY = 0, outerX = 0, outerY = 0;
 
 document.addEventListener('mousemove', e => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
+  mouseX = e.clientX; mouseY = e.clientY;
   cursorInner.style.left = mouseX + 'px';
   cursorInner.style.top  = mouseY + 'px';
 });
 
-function animateCursor() {
+(function animateCursor() {
   outerX += (mouseX - outerX) * 0.12;
   outerY += (mouseY - outerY) * 0.12;
   cursorOuter.style.left = outerX + 'px';
   cursorOuter.style.top  = outerY + 'px';
   requestAnimationFrame(animateCursor);
-}
-animateCursor();
+})();
 
-// Cursor hover effect on interactive elements
 document.querySelectorAll('a, button, .aug-card, .test-card, .tech-step').forEach(el => {
   el.addEventListener('mouseenter', () => {
     cursorOuter.classList.add('cursor--active');
@@ -39,100 +34,14 @@ document.querySelectorAll('a, button, .aug-card, .test-card, .tech-step').forEac
 });
 
 
-// ── 2. PARTICLE CANVAS ───────────────────────────────
-const canvas = document.getElementById('particle-canvas');
-const ctx    = canvas.getContext('2d');
-let particles = [];
-
-function resizeCanvas() {
-  canvas.width  = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-class Particle {
-  constructor() { this.reset(); }
-
-  reset() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.vx = (Math.random() - 0.5) * 0.4;
-    this.vy = (Math.random() - 0.5) * 0.4;
-    this.radius = Math.random() * 1.5 + 0.3;
-    this.alpha  = Math.random() * 0.5 + 0.1;
-    this.life   = 0;
-    this.maxLife = Math.random() * 300 + 150;
-    const palette = ['#00e5ff', '#00e5ff', '#a855f7', '#ff2d55'];
-    this.color = palette[Math.floor(Math.random() * palette.length)];
-  }
-
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-    this.life++;
-    if (this.life > this.maxLife || this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
-      this.reset();
-    }
-  }
-
-  draw() {
-    ctx.save();
-    ctx.globalAlpha = this.alpha * (1 - this.life / this.maxLife);
-    ctx.fillStyle   = this.color;
-    ctx.shadowColor = this.color;
-    ctx.shadowBlur  = 6;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
-// Create particles
-for (let i = 0; i < 120; i++) particles.push(new Particle());
-
-// Connect nearby particles with lines
-function drawConnections() {
-  const maxDist = 100;
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx   = particles[i].x - particles[j].x;
-      const dy   = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < maxDist) {
-        ctx.save();
-        ctx.globalAlpha = (1 - dist / maxDist) * 0.08;
-        ctx.strokeStyle = '#00e5ff';
-        ctx.lineWidth   = 0.5;
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
-  }
-}
-
-function animateParticles() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  drawConnections();
-  particles.forEach(p => { p.update(); p.draw(); });
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-
-
-// ── 3. NAVBAR SCROLL ─────────────────────────────────
+// ── 2. NAVBAR SCROLL ──────────────────────────────────────
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) navbar.classList.add('scrolled');
-  else navbar.classList.remove('scrolled');
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
 
-// ── 4. HAMBURGER MENU ────────────────────────────────
+// ── 3. HAMBURGER MENU ─────────────────────────────────────
 const hamburger  = document.getElementById('hamburger-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 
@@ -141,10 +50,8 @@ hamburger.addEventListener('click', () => {
   hamburger.setAttribute('aria-expanded', isOpen);
   mobileMenu.setAttribute('aria-hidden', !isOpen);
 });
-
-// Close on link click
-mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
-  link.addEventListener('click', () => {
+mobileMenu.querySelectorAll('.mobile-link').forEach(l => {
+  l.addEventListener('click', () => {
     mobileMenu.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');
     mobileMenu.setAttribute('aria-hidden', 'true');
@@ -152,26 +59,44 @@ mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
 });
 
 
-// ── 5. COUNTER ANIMATION ─────────────────────────────
-function animateCounter(el, target, suffix = '') {
-  const duration = 2000;
-  const start    = performance.now();
-  const startVal = 0;
+// ── 4. 3D CARD TILT (CSS perspective transform) ───────────
+const TILT_MAX = 15; // degrees
 
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.style.transition = 'transform 0.08s ease, border-color 0.4s, box-shadow 0.4s';
+
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const cx   = rect.left + rect.width  / 2;
+    const cy   = rect.top  + rect.height / 2;
+    const dx   = (e.clientX - cx) / (rect.width  / 2);
+    const dy   = (e.clientY - cy) / (rect.height / 2);
+    const rotX = -dy * TILT_MAX;
+    const rotY =  dx * TILT_MAX;
+    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 0.5s ease, border-color 0.4s, box-shadow 0.4s';
+    card.style.transform  = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+  });
+});
+
+
+// ── 5. COUNTER ANIMATION ──────────────────────────────────
+function animateCounter(el, target) {
+  const duration = 2200;
+  const start    = performance.now();
   function step(now) {
-    const elapsed  = now - start;
-    const progress = Math.min(elapsed / duration, 1);
-    const ease     = 1 - Math.pow(1 - progress, 3); // cubic ease-out
-    const current  = Math.floor(startVal + (target - startVal) * ease);
-    el.textContent = current.toLocaleString();
-    if (progress < 1) requestAnimationFrame(step);
+    const p = Math.min((now - start) / duration, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(e * target).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
     else el.textContent = target.toLocaleString();
   }
   requestAnimationFrame(step);
 }
 
-// Observe hero stats
-const statsSection = document.getElementById('hero-stats');
 let statsAnimated = false;
 const statsObserver = new IntersectionObserver(entries => {
   if (entries[0].isIntersecting && !statsAnimated) {
@@ -181,239 +106,204 @@ const statsObserver = new IntersectionObserver(entries => {
     });
   }
 }, { threshold: 0.5 });
-
+const statsSection = document.getElementById('hero-stats');
 if (statsSection) statsObserver.observe(statsSection);
 
 
-// ── 6. SCROLL REVEAL ─────────────────────────────────
-function addRevealClasses() {
-  const revealSelectors = [
-    { sel: '.aug-card',     cls: 'reveal',       delay: 0 },
-    { sel: '.tech-step',    cls: 'reveal',       delay: 0 },
-    { sel: '.test-card',    cls: 'reveal',       delay: 0 },
-    { sel: '.section-header', cls: 'reveal',    delay: 0 },
-    { sel: '.specs-table',  cls: 'reveal-left',  delay: 0 },
-    { sel: '.specs-visual', cls: 'reveal-right', delay: 0 },
-    { sel: '.contact-text', cls: 'reveal-left',  delay: 0 },
-    { sel: '.contact-form', cls: 'reveal-right', delay: 0 },
-    { sel: '.terminal',     cls: 'reveal',       delay: 0 },
-  ];
-
-  revealSelectors.forEach(({ sel, cls }) => {
-    document.querySelectorAll(sel).forEach((el, i) => {
-      el.classList.add(cls);
-      el.style.transitionDelay = (i * 0.12) + 's';
-    });
-  });
-}
-addRevealClasses();
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in-view');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
-  revealObserver.observe(el);
-});
-
-
-// ── 7. AUG CARDS SPEC BARS (needs in-view) ───────────
-const specBarObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in-view');
-    }
-  });
-}, { threshold: 0.3 });
-
-document.querySelectorAll('.aug-card').forEach(card => {
-  specBarObserver.observe(card);
-});
-
-
-// ── 8. TERMINAL TYPING ANIMATION ─────────────────────
-const terminalLines = [
-  { type: 'cmd', content: 'nexus7 --boot-sequence' },
-  { type: 'out', content: 'Initializing NEXUS-OS v8.1.3...' },
-  { type: 'ok',  content: '[OK] Kernel loaded' },
-  { type: 'ok',  content: '[OK] Neural driver modules active' },
-  { type: 'ok',  content: '[OK] Quantum encryption layer online' },
-  { type: 'cmd', content: 'nexus7 --run-diagnostics --full' },
-  { type: 'out', content: 'Running 247 diagnostic routines...' },
-  { type: 'ok',  content: '[OK] Biometric sync: 99.97%' },
-  { type: 'ok',  content: '[OK] Neural bandwidth: 10.4 Tb/s' },
-  { type: 'warn', content: '[WARN] Satellite uplink: standby mode' },
-  { type: 'ok',  content: '[OK] Memory expansion: 128TB mounted' },
-  { type: 'cmd', content: 'nexus7 --status' },
-  { type: 'out', content: 'Subject enhancement: ACTIVE' },
-  { type: 'ok',  content: 'All systems nominal. Evolution in progress.' },
+// ── 6. SCROLL REVEAL ──────────────────────────────────────
+const revealMap = [
+  { sel: '.aug-card',       cls: 'reveal'       },
+  { sel: '.tech-step',      cls: 'reveal'       },
+  { sel: '.test-card',      cls: 'reveal'       },
+  { sel: '.section-header', cls: 'reveal'       },
+  { sel: '.specs-table',    cls: 'reveal-left'  },
+  { sel: '.specs-visual',   cls: 'reveal-right' },
+  { sel: '.contact-text',   cls: 'reveal-left'  },
+  { sel: '.contact-form',   cls: 'reveal-right' },
+  { sel: '.terminal',       cls: 'reveal'       },
+  { sel: '.tech-canvas-wrap', cls: 'reveal'     },
 ];
 
-const terminalBody = document.getElementById('terminal-body');
-let termIndex = 0;
+revealMap.forEach(({ sel, cls }) => {
+  document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add(cls);
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+});
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in-view'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+
+
+// ── 7. SPEC BAR ANIMATION ─────────────────────────────────
+const specBarObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+}, { threshold: 0.3 });
+document.querySelectorAll('.aug-card').forEach(c => specBarObs.observe(c));
+
+
+// ── 8. TERMINAL TYPING ────────────────────────────────────
+const termLines = [
+  { type: 'cmd',  text: 'nexus7 --boot-sequence' },
+  { type: 'out',  text: 'Initializing NEXUS-OS v8.1.3...' },
+  { type: 'ok',   text: '[OK] 3D render engine loaded' },
+  { type: 'ok',   text: '[OK] Kernel modules active' },
+  { type: 'ok',   text: '[OK] Neural driver stack online' },
+  { type: 'ok',   text: '[OK] Quantum encryption layer online' },
+  { type: 'cmd',  text: 'nexus7 --run-diagnostics --full' },
+  { type: 'out',  text: 'Running 247 diagnostic routines...' },
+  { type: 'ok',   text: '[OK] Biometric sync: 99.97%' },
+  { type: 'ok',   text: '[OK] Neural bandwidth: 10.4 Tb/s' },
+  { type: 'warn', text: '[WARN] Satellite uplink: standby mode' },
+  { type: 'ok',   text: '[OK] Memory expansion: 128TB mounted' },
+  { type: 'cmd',  text: 'nexus7 --status' },
+  { type: 'out',  text: 'Subject enhancement: ACTIVE' },
+  { type: 'ok',   text: 'All systems nominal. Evolution in progress.' },
+];
+
+const termBody  = document.getElementById('terminal-body');
+let termIdx     = 0;
 let termStarted = false;
 
-function typeNextLine() {
-  if (termIndex >= terminalLines.length) {
-    // Show cursor at end
-    const cursorEl = document.createElement('span');
-    cursorEl.className = 'term-cursor';
-    terminalBody.appendChild(cursorEl);
+function typeNext() {
+  if (termIdx >= termLines.length) {
+    const cur = document.createElement('span');
+    cur.className = 'term-cursor';
+    termBody.appendChild(cur);
     return;
   }
-
-  const lineData = terminalLines[termIndex];
-  termIndex++;
-
-  const lineEl = document.createElement('div');
-  lineEl.className = 'term-line';
-
-  if (lineData.type === 'cmd') {
-    lineEl.innerHTML = `<span class="term-prompt">nexus@7:~$</span><span class="term-cmd"> ${lineData.content}</span>`;
-  } else if (lineData.type === 'ok') {
-    lineEl.innerHTML = `<span class="term-ok">${lineData.content}</span>`;
-  } else if (lineData.type === 'warn') {
-    lineEl.innerHTML = `<span class="term-warn">${lineData.content}</span>`;
-  } else if (lineData.type === 'err') {
-    lineEl.innerHTML = `<span class="term-err">${lineData.content}</span>`;
-  } else {
-    lineEl.innerHTML = `<span class="term-out">${lineData.content}</span>`;
-  }
-
-  terminalBody.appendChild(lineEl);
-  terminalBody.scrollTop = terminalBody.scrollHeight;
-
-  const delay = lineData.type === 'cmd' ? 600 : 200;
-  setTimeout(typeNextLine, delay);
+  const { type, text } = termLines[termIdx++];
+  const line = document.createElement('div');
+  line.className = 'term-line';
+  const colorClass = { cmd: 'term-cmd', ok: 'term-ok', warn: 'term-warn', err: 'term-err', out: 'term-out' }[type] || 'term-out';
+  line.innerHTML = type === 'cmd'
+    ? `<span class="term-prompt">nexus@7:~$</span><span class="term-cmd"> ${text}</span>`
+    : `<span class="${colorClass}">${text}</span>`;
+  termBody.appendChild(line);
+  termBody.scrollTop = termBody.scrollHeight;
+  setTimeout(typeNext, type === 'cmd' ? 620 : 190);
 }
 
-const termObserver = new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting && !termStarted) {
-    termStarted = true;
-    setTimeout(typeNextLine, 500);
-  }
+const termObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !termStarted) { termStarted = true; setTimeout(typeNext, 600); }
 }, { threshold: 0.5 });
+if (termBody) termObs.observe(termBody);
 
-if (terminalBody) termObserver.observe(terminalBody);
 
-
-// ── 9. FORM SUBMISSION ────────────────────────────────
+// ── 9. FORM SUBMISSION ────────────────────────────────────
 const form  = document.getElementById('contact-form');
 const toast = document.getElementById('form-toast');
 
 if (form) {
   form.addEventListener('submit', e => {
     e.preventDefault();
-
-    const btn     = document.getElementById('form-submit-btn');
-    const btnText = document.getElementById('submit-btn-text');
-
-    // Loading state
-    btnText.textContent = 'TRANSMITTING...';
-    btn.style.opacity   = '0.7';
+    const btn  = document.getElementById('form-submit-btn');
+    const txt  = document.getElementById('submit-btn-text');
+    txt.textContent = 'TRANSMITTING...';
+    btn.style.opacity = '0.7';
     btn.style.pointerEvents = 'none';
-
     setTimeout(() => {
-      btnText.textContent = 'SUBMIT REQUEST';
-      btn.style.opacity   = '1';
+      txt.textContent = 'SUBMIT REQUEST';
+      btn.style.opacity = '1';
       btn.style.pointerEvents = 'auto';
-
-      // Show toast
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 4500);
-
       form.reset();
     }, 1800);
   });
 }
 
 
-// ── 10. FOOTER TIMESTAMP ─────────────────────────────
-function updateTimestamp() {
+// ── 10. FOOTER TIMESTAMP ──────────────────────────────────
+function updateTs() {
   const el = document.getElementById('footer-timestamp');
-  if (!el) return;
-  const now = new Date();
-  el.textContent = 'TIMESTAMP: ' + now.toUTCString().toUpperCase();
+  if (el) el.textContent = 'TIMESTAMP: ' + new Date().toUTCString().toUpperCase();
 }
-updateTimestamp();
-setInterval(updateTimestamp, 1000);
+updateTs();
+setInterval(updateTs, 1000);
 
 
-// ── 11. SMOOTH ANCHOR NAVIGATION ─────────────────────
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', e => {
-    const target = document.querySelector(anchor.getAttribute('href'));
+// ── 11. SMOOTH SCROLL ─────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
     if (target) {
       e.preventDefault();
-      const offset = document.getElementById('navbar').offsetHeight;
-      const top    = target.getBoundingClientRect().top + window.scrollY - offset;
+      const top = target.getBoundingClientRect().top + window.scrollY - navbar.offsetHeight;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   });
 });
 
 
-// ── 12. ACTIVE NAV HIGHLIGHT ─────────────────────────
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('.nav-link');
+// ── 12. ACTIVE NAV SECTION ────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
 
-const sectionObserver = new IntersectionObserver(entries => {
+new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       navLinks.forEach(link => {
-        link.style.color = '';
-        if (link.getAttribute('href') === '#' + entry.target.id) {
-          link.style.color = 'var(--cyan)';
-        }
+        link.style.color = link.getAttribute('href') === '#' + entry.target.id ? 'var(--cyan)' : '';
       });
     }
   });
-}, { threshold: 0.4 });
+}, { threshold: 0.4 }).observe.call(
+  { observe: el => new IntersectionObserver(
+    entries => entries.forEach(entry => {
+      if (entry.isIntersecting) navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + entry.target.id ? 'var(--cyan)' : '';
+      });
+    }), { threshold: 0.4 }).observe(el) },
+  ...sections
+);
 
-sections.forEach(s => sectionObserver.observe(s));
+// Simpler active-nav implementation
+const sectionNavObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + entry.target.id ? 'var(--cyan)' : '';
+      });
+    }
+  });
+}, { threshold: 0.35 });
+sections.forEach(s => sectionNavObs.observe(s));
 
 
-// ── 13. PARALLAX ON HERO ─────────────────────────────
+// ── 13. PARALLAX HERO IMAGE ───────────────────────────────
 window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY;
-  const hero = document.getElementById('hero');
-  if (hero && scrolled < window.innerHeight) {
+  if (window.scrollY < window.innerHeight) {
     const img = document.querySelector('.hero-img');
-    if (img) img.style.transform = `translateY(${scrolled * 0.15}px)`;
+    if (img) img.style.transform = `translateY(${window.scrollY * 0.14}px)`;
   }
 }, { passive: true });
 
 
-// ── 14. MAGNETIC BUTTON EFFECT ───────────────────────
+// ── 14. MAGNETIC BUTTONS ──────────────────────────────────
 document.querySelectorAll('.btn-primary, .btn-nav-cta').forEach(btn => {
   btn.addEventListener('mousemove', e => {
-    const rect  = btn.getBoundingClientRect();
-    const relX  = e.clientX - rect.left - rect.width  / 2;
-    const relY  = e.clientY - rect.top  - rect.height / 2;
-    btn.style.transform = `translate(${relX * 0.12}px, ${relY * 0.12}px)`;
+    const r   = btn.getBoundingClientRect();
+    const relX = e.clientX - r.left  - r.width  / 2;
+    const relY = e.clientY - r.top   - r.height / 2;
+    btn.style.transform = `translate(${relX * 0.1}px, ${relY * 0.1}px)`;
   });
-
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = '';
-  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
 });
 
 
-// ── 15. GLITCH RANDOM TRIGGER ────────────────────────
+// ── 15. GLITCH RANDOM RE-TRIGGER ──────────────────────────
 function randomGlitch() {
-  const glitchEl = document.querySelector('.glitch');
-  if (!glitchEl) return;
-
-  glitchEl.style.animation = 'none';
-  void glitchEl.offsetWidth; // reflow
-  glitchEl.style.animation = '';
-
-  const wait = Math.random() * 6000 + 2000;
-  setTimeout(randomGlitch, wait);
+  const el = document.querySelector('.glitch');
+  if (!el) return;
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.style.animation = '';
+  setTimeout(randomGlitch, Math.random() * 5000 + 2500);
 }
 randomGlitch();
